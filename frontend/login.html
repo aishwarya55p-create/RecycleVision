@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1550B8">
+  <title>Sign in · RecycleVision</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="login.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-art" aria-hidden="true">
+      <div class="art-brand">♻ RecycleVision</div>
+      <h2>Every bottle you skip is one less in a river.</h2>
+      <p>Snap a photo of an item and learn exactly which bin it belongs in.</p>
+      <ul class="art-points"><li><b>1</b>Snap or upload a photo</li><li><b>2</b>AI identifies the material</li><li><b>3</b>Get the right bin, instantly</li></ul>
+      <span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="bub b4"></span>
+    </section>
+
+    <section class="login-card" aria-labelledby="ttl">
+      <a class="brand-sm" href="login.html">♻ RecycleVision</a>
+      <h1 id="ttl">Welcome back</h1>
+      <p class="sub" id="sub">Sign in to start sorting your waste.</p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabIn" aria-selected="true">Sign in</button>
+        <button type="button" role="tab" id="tabUp" aria-selected="false">Create account</button>
+      </div>
+
+      <form id="form" novalidate>
+        <label class="field" id="nameWrap" hidden>
+          <span>Full name</span>
+          <input id="name" type="text" autocomplete="name" placeholder="Your name">
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label class="field">
+          <span>Password</span>
+          <div class="pw">
+            <input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required>
+            <button type="button" id="toggle" aria-label="Show password">Show</button>
+          </div>
+        </label>
+        <p id="msg" class="msg" role="alert" aria-live="polite"></p>
+        <button class="btn primary submit" id="submit" type="submit">Sign in</button>
+      </form>
+      <p class="foot">Your account is stored only on this server.</p>
+    </section>
+  </main>
+  <script src="login.js"></script>
+</body>
+</html>

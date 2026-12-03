@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1550B8">
+  <title>RecycleVision: say no to plastic</title>
+  <script>if (!localStorage.getItem("rv_token")) location.replace("login.html");</script>
+  <meta name="description" content="Photograph a piece of waste and find out what it is made of and where it belongs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="polish.css">
+</head>
+<body>
+
+  <header class="topbar" id="topbar" aria-label="Site">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">♻ RecycleVision</a>
+      <nav class="nav-links" aria-label="Sections"><a href="#how">How it works</a><a href="#classify">Classify</a><a href="#streams">Bin guides</a><a href="#pledge">Pledge</a></nav>
+      <div class="userbox"><span id="userName"></span><button type="button" class="btn" id="logout">Log out</button></div>
+    </div>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top">
+    <div class="sky" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      <span class="bub b1"></span><span class="bub b2"></span><span class="bub b3"></span><span class="bub b4"></span><span class="bub b5"></span><span class="bub b6"></span>
+    </div>
+
+    <div class="wrap hero-inner">
+      <nav class="nav" aria-label="Main">
+        <span class="brand">♻ RecycleVision</span>
+        <span class="nav-links">
+          <a href="#classify">Classify</a>
+          <a href="#pledge">Pledge</a>
+          <a href="#streams">Bin guides</a>
+        </span>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="pill"><i></i> AI-powered waste sorting</span>
+          <h1 class="fun-title" aria-label="Recycling Sorting">
+            <span class="line l1" aria-hidden="true"><i>R</i><i>e</i><i>c</i><i>y</i><i>c</i><i>l</i><i>i</i><i>n</i><i>g</i></span>
+            <span class="line l2" aria-hidden="true"><i>S</i><i>o</i><i>r</i><i>t</i><i>i</i><i>n</i><i>g</i></span>
+          </h1>
+          <p class="lead">Photograph any item and RecycleVision tells you what it is made of and which bin it belongs in.</p>
+          <p class="lead-small">Refuse the straw. Carry a cloth bag. Refill, don't rebuy.</p>
+          <div class="hero-actions">
+            <a class="btn light" href="#classify">Classify an item</a>
+            <a class="btn ghost" href="#streams">Read the bin guides</a>
+          </div>
+          <div class="chips" aria-label="Built with"><span>PyTorch</span><span>MobileNetV3</span><span>FastAPI</span><span>Secure login</span></div>
+        </div>
+
+        <div class="scene" role="img" aria-label="A cartoon boy sorts a bottle, a newspaper and a can into three recycling bins">
+          <svg viewBox="0 0 600 470" focusable="false">
+            <defs>
+              <symbol id="rec" viewBox="-24 -24 48 48">
+                <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+                  <path id="arc" d="M-4 -17A17 17 0 0 1 14 -8"/><path d="M8 -15L15 -7L5 -4"/>
+                  <g transform="rotate(120)"><path d="M-4 -17A17 17 0 0 1 14 -8"/><path d="M8 -15L15 -7L5 -4"/></g>
+                  <g transform="rotate(240)"><path d="M-4 -17A17 17 0 0 1 14 -8"/><path d="M8 -15L15 -7L5 -4"/></g>
+                </g>
+              </symbol>
+            </defs>
+
+            <!-- floor -->
+            <ellipse cx="300" cy="438" rx="285" ry="22" fill="#0A2A6B" opacity=".28"/>
+
+            <!-- boy -->
+            <g class="boy">
+              <path d="M262 300v-70h76v70z" fill="#2E9E6B"/>
+              <path d="M246 210q0-30 28-30h52q28 0 28 30v92H246z" fill="#2F7DF0"/>
+              <path d="M276 180q24 20 48 0" fill="#FFD9B8"/>
+              <!-- left arm -->
+              <path d="M250 205Q226 245 238 280" fill="none" stroke="#FFD9B8" stroke-width="20" stroke-linecap="round"/>
+              <path d="M250 205Q238 225 236 245" fill="none" stroke="#2F7DF0" stroke-width="24" stroke-linecap="round"/>
+              <!-- head -->
+              <circle cx="300" cy="118" r="64" fill="#FFD9B8"/>
+              <circle cx="238" cy="128" r="11" fill="#FFD9B8"/><circle cx="362" cy="128" r="11" fill="#FFD9B8"/>
+              <path d="M236 108c-6-44 28-66 64-60 40-10 74 22 64 62-14-22-30-30-52-30-26 0-56 6-76 28z" fill="#7A4A2B"/>
+              <path d="M262 52l-8-22 26 14zM298 46l2-26 18 20zM332 54l16-20 6 26z" fill="#7A4A2B"/>
+              <g class="eyes">
+                <ellipse cx="278" cy="126" rx="12" ry="14" fill="#fff"/><ellipse cx="322" cy="126" rx="12" ry="14" fill="#fff"/>
+                <circle cx="281" cy="128" r="7" fill="#3B2314"/><circle cx="325" cy="128" r="7" fill="#3B2314"/>
+                <circle cx="284" cy="124" r="2.5" fill="#fff"/><circle cx="328" cy="124" r="2.5" fill="#fff"/>
+              </g>
+              <circle cx="262" cy="152" r="8" fill="#FF9E8A" opacity=".6"/><circle cx="338" cy="152" r="8" fill="#FF9E8A" opacity=".6"/>
+              <path class="mouth" d="M280 150q20 22 40 0z" fill="#7A2A2A" stroke="#7A2A2A" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M290 158q10 7 20 0" fill="#FF8E8E"/>
+              <!-- right arm (animated) -->
+              <g class="arm">
+                <path d="M350 205L394 236" stroke="#2F7DF0" stroke-width="26" stroke-linecap="round"/>
+                <path d="M366 216L394 236" stroke="#FFD9B8" stroke-width="20" stroke-linecap="round"/>
+                <circle cx="396" cy="237" r="12" fill="#FFD9B8"/>
+              </g>
+            </g>
+
+            <!-- bins -->
+            <g class="bin3 bn1" transform="translate(45 300)">
+              <g class="binbody"><path d="M8 14H122L112 136H18Z" fill="#2F7DF0"/><path d="M8 14H30L36 136H18Z" fill="#fff" opacity=".12"/>
+                <use href="#rec" x="40" y="26" width="50" height="50"/><rect x="26" y="92" width="78" height="26" rx="13" fill="#fff"/><text x="65" y="111" text-anchor="middle" font-size="16" font-weight="800" fill="#1550B8">Plastic</text></g>
+              <g class="lid"><rect x="-2" y="0" width="134" height="18" rx="8" fill="#1B5FD0"/><rect x="48" y="-8" width="34" height="12" rx="6" fill="#1B5FD0"/></g>
+              <g class="spark"><path d="M65 -10l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFE066"/></g>
+            </g>
+            <g class="bin3 bn2" transform="translate(235 300)">
+              <g class="binbody"><path d="M8 14H122L112 136H18Z" fill="#2E9E6B"/><path d="M8 14H30L36 136H18Z" fill="#fff" opacity=".12"/>
+                <use href="#rec" x="40" y="26" width="50" height="50"/><rect x="26" y="92" width="78" height="26" rx="13" fill="#fff"/><text x="65" y="111" text-anchor="middle" font-size="16" font-weight="800" fill="#1E7A52">Paper</text></g>
+              <g class="lid"><rect x="-2" y="0" width="134" height="18" rx="8" fill="#237F58"/><rect x="48" y="-8" width="34" height="12" rx="6" fill="#237F58"/></g>
+              <g class="spark"><path d="M65 -10l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFE066"/></g>
+            </g>
+            <g class="bin3 bn3" transform="translate(425 300)">
+              <g class="binbody"><path d="M8 14H122L112 136H18Z" fill="#E5533D"/><path d="M8 14H30L36 136H18Z" fill="#fff" opacity=".12"/>
+                <use href="#rec" x="40" y="26" width="50" height="50"/><rect x="26" y="92" width="78" height="26" rx="13" fill="#fff"/><text x="65" y="111" text-anchor="middle" font-size="16" font-weight="800" fill="#B73A27">Cans</text></g>
+              <g class="lid"><rect x="-2" y="0" width="134" height="18" rx="8" fill="#C0402D"/><rect x="48" y="-8" width="34" height="12" rx="6" fill="#C0402D"/></g>
+              <g class="spark"><path d="M65 -10l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFE066"/></g>
+            </g>
+
+            <!-- items thrown into bins -->
+            <g transform="translate(396 237)">
+              <g class="item it1" style="--dx:-306px;--dy:66px">
+                <rect x="-6" y="-34" width="12" height="9" rx="2" fill="#1B5FD0"/>
+                <path d="M-5-25h10l2 8c0 4 9 7 9 15v24c0 5-3 8-8 8h-16c-5 0-8-3-8-8v-24c0-8 9-11 9-15z" fill="#BFE3FF" stroke="#1550B8" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="-12" y="0" width="24" height="12" fill="#2F7DF0" opacity=".7"/>
+              </g>
+              <g class="item it2" style="--dx:-116px;--dy:66px">
+                <rect x="-26" y="-18" width="52" height="38" rx="3" fill="#fff" stroke="#476067" stroke-width="2.5"/>
+                <path d="M-18-8h36M-18 0h36M-18 8h22" stroke="#9AA9B8" stroke-width="3" stroke-linecap="round"/>
+                <rect x="10" y="4" width="10" height="9" fill="#2F7DF0"/>
+              </g>
+              <g class="item it3" style="--dx:74px;--dy:66px">
+                <rect x="-13" y="-24" width="26" height="44" rx="5" fill="#E5533D" stroke="#8E2A1B" stroke-width="2.5"/>
+                <rect x="-13" y="-14" width="26" height="12" fill="#fff" opacity=".85"/>
+                <ellipse cx="0" cy="-24" rx="13" ry="4" fill="#E9EEF3" stroke="#8E2A1B" stroke-width="2"/>
+              </g>
+            </g>
+
+            <!-- speech bubbles -->
+            <g class="say s1"><rect x="388" y="40" width="150" height="46" rx="23" fill="#fff"/><path d="M400 84l-8 20 24-14z" fill="#fff"/><text x="463" y="70" text-anchor="middle" font-size="20" font-weight="800" fill="#1550B8">Plastic!</text></g>
+            <g class="say s2"><rect x="388" y="40" width="150" height="46" rx="23" fill="#fff"/><path d="M400 84l-8 20 24-14z" fill="#fff"/><text x="463" y="70" text-anchor="middle" font-size="20" font-weight="800" fill="#1E7A52">Paper!</text></g>
+            <g class="say s3"><rect x="388" y="40" width="150" height="46" rx="23" fill="#fff"/><path d="M400 84l-8 20 24-14z" fill="#fff"/><text x="463" y="70" text-anchor="middle" font-size="20" font-weight="800" fill="#B73A27">Cans!</text></g>
+          </svg>
+          <div class="sign" role="img" aria-label="No plastic sign">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <circle cx="60" cy="60" r="50" fill="#fff"/>
+              <path d="M54 22h12v8l6 8v40c0 4-3 7-7 7H55c-4 0-7-3-7-7V38l6-8z" fill="#9AD7E0" stroke="#0B4B57" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#D7263D" stroke-width="9"/><path d="M24 96L96 24" stroke="#D7263D" stroke-width="9" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="w1" d="M0 60C240 10 480 110 720 60S1200 10 1440 60V120H0Z" fill="#fff" opacity=".35"/>
+      <path class="w2" d="M0 80C240 40 480 120 720 80S1200 40 1440 80V120H0Z" fill="#fff" opacity=".6"/>
+      <path d="M0 100C240 70 480 130 720 100S1200 70 1440 100V120H0Z" fill="#EAF4FF"/>
+    </svg>
+  </section>
+
+  <!-- ================= STATS ================= -->
+  <section class="stats" aria-label="At a glance"><div class="wrap"><div class="stats-grid">
+    <div class="stat"><b data-to="5" data-suf="+">0</b><span>Waste categories detected</span></div>
+    <div class="stat"><b data-to="1000" data-suf="+">0</b><span>Objects the model recognises</span></div>
+    <div class="stat"><b data-to="2" data-suf="s" data-dec="0">0</b><span>Typical time to a result</span></div>
+    <div class="stat"><b data-to="6">0</b><span>Interactive bin guides</span></div>
+  </div></div></section>
+
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="how" id="how" aria-labelledby="howTitle"><div class="wrap">
+    <div class="how-head"><p class="eyebrow">How it works</p><h2 id="howTitle">From photo to the right bin in three steps</h2><p>No manuals, no guessing. Point, snap and let the model do the sorting.</p></div>
+    <div class="steps">
+      <div class="step reveal" style="--a:#2F7DF0;--b:#1550B8"><span class="num">01</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16a4 4 0 0 1 4-4h5l3-4h12l3 4h5a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z"/><circle cx="24" cy="25" r="7"/></svg></div><h3>Snap</h3><p>Take a photo or upload an image of a single item in good light.</p></div>
+      <div class="step reveal" style="--a:#2E9E6B;--b:#1E7A52"><span class="num">02</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="6"/><path d="M24 4v8M24 36v8M4 24h8M36 24h8M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/></svg></div><h3>Analyse</h3><p>A MobileNetV3 neural network identifies the material and scores its confidence.</p></div>
+      <div class="step reveal" style="--a:#E8B923;--b:#E5533D"><span class="num">03</span><div class="ico"><svg viewBox="0 0 48 48" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h28l-3 26H13z"/><path d="M8 14h32M19 14V9h10v5"/><path d="M19 24l4 4 7-8"/></svg></div><h3>Sort</h3><p>Get clear disposal steps, what to avoid, and exactly which bin to use.</p></div>
+    </div>
+  </div></section>
+
+  <!-- ================= CLASSIFY ================= -->
+  <section class="classify" id="classify" aria-labelledby="classifyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Step 1</p>
+        <h2 id="classifyTitle">What is this item?</h2>
+        <p class="status" id="status" role="status">Connecting to the classifier…</p>
+      </div>
+
+      <div class="stage">
+        <div class="capture">
+          <label class="drop" id="drop" for="file">
+            <input id="file" type="file" accept="image/*" hidden>
+            <img id="preview" alt="Preview of the selected item" hidden>
+            <span class="drop-text" id="dropText">
+              <svg class="drop-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M24 32V10M14 20l10-10 10 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 34v4a2 2 0 0 0 2 2h28a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+              <strong>Drop a photo of one item here</strong>
+              <span>or click to choose a file, or paste from the clipboard</span>
+            </span>
+          </label>
+          <div class="actions">
+            <button type="button" class="btn primary" id="choose">Choose photo</button>
+            <button type="button" class="btn" id="camera">Use camera</button>
+            <input id="cameraFile" type="file" accept="image/*" capture="environment" hidden>
+          </div>
+          <p class="hint">Works best with one item, centred, in good light, on a plain background. JPG, PNG or WebP up to 8 MB.</p>
+        </div>
+
+        <div class="result" id="result" aria-live="polite" aria-busy="false">
+          <div class="empty" id="empty">
+            <h3>Add a photo to get started</h3>
+            <p>You will get the material, how confident the model is, and what to do with the item. Or open a bin in the Bin guides section.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PLEDGE ================= -->
+  <section class="pledge" id="pledge" aria-labelledby="pledgeTitle">
+    <div class="wrap">
+      <h2 id="pledgeTitle">Recycling is the last step, not the first.</h2>
+      <div class="pledge-grid">
+        <div style="--c:#D7263D"><h3>Refuse</h3><p>Say no to straws, cutlery and carry bags you do not need.</p></div>
+        <div style="--c:#E8B923"><h3>Reduce</h3><p>Buy loose, buy in bulk, and skip the extra wrapping.</p></div>
+        <div style="--c:#2E9E6B"><h3>Reuse</h3><p>Refill bottles, keep jars, and carry a cloth bag everywhere.</p></div>
+        <div style="--c:#7FC8F8"><h3>Recycle</h3><p>Sort what is left, clean and dry, into the right bin.</p></div>
+      </div>
+      <p class="pledge-line">Every bottle you skip is one less in a river.</p>
+    </div>
+  </section>
+
+  <!-- ================= BINS ================= -->
+  <section class="streams" id="streams" aria-labelledby="binsTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Step 2</p><h2 id="binsTitle">Bin guides</h2></div>
+        <p class="status">Tap a bin to read how to dispose of that material.</p>
+      </div>
+      <div class="bins" id="bins" role="group" aria-label="Waste streams"></div>
+      <article class="guide" id="guide" aria-live="polite" tabindex="-1"><p class="status">Loading bin guides…</p></article>
+    </div>
+  </section>
+
+  <section class="history-section" id="historySection" hidden aria-labelledby="historyTitle">
+    <div class="wrap">
+      <h2 id="historyTitle">This session</h2>
+      <ul class="history" id="history"></ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span class="brand">♻ RecycleVision</span>
+      <p>Results are model estimates. Local collection rules vary, so check your city's waste guidelines when unsure.</p>
+    </div>
+  </footer>
+
+  <dialog id="camDlg" class="dlg">
+    <video id="camVideo" autoplay playsinline muted></video>
+    <p id="camMsg" class="status"></p>
+    <div class="actions">
+      <button type="button" class="btn primary" id="camSnap">Take photo</button>
+      <button type="button" class="btn" id="camClose">Cancel</button>
+    </div>
+  </dialog>
+  <dialog id="binDlg" class="dlg wide">
+    <button type="button" class="btn" id="binClose" style="float:right">Close ✕</button>
+    <div id="binBody"></div>
+  </dialog>
+  <script src="app.js?v=5"></script>
+  <script src="extras.js"></script>
+</body>
+</html>

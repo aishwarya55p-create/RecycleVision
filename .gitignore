@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Database and user information
+*.db
+*.sqlite
+*.sqlite3
+
+# Trained models
+backend/models/*.pt
+backend/models/*.pth
+
+# Dataset
+backend/data/
+
+# Environment variables
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
